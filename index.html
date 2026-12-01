@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#2563eb" />
+<title>الكتاب التفاعلي الشامل — English, Math, Science & Owner Hub</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #55627a;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #0ea5e9;
+    --success: #16a34a;
+    --warn: #d97706;
+    --soft-blue: #eff6ff;
+    --soft-green: #f0fdf4;
+    --soft-amber: #fffbeb;
+    --soft-purple: #f5f3ff;
+    --border: #e2e8f0;
+    --shadow: 0 10px 28px rgba(23, 32, 51, 0.08);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 240px);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+
+  .header-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 17px;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+  }
+
+  .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; }
+  .brand p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+  .top-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .pill-btn:hover { border-color: var(--primary); background: var(--soft-blue); }
+  .pill-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .stars-box {
+    background: var(--soft-amber);
+    border: 1px solid #fde68a;
+    color: #92400e;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.88rem;
+  }
+
+  .student-bar {
+    max-width: 1220px;
+    margin: 12px auto 0;
+    padding: 10px 16px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .container {
+    max-width: 1220px;
+    margin: 18px auto 64px;
+    padding: 0 16px;
+  }
+
+  .sub-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .sub-tab {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+
+  .sub-tab.active {
+    background: #0f172a;
+    color: #fff;
+    border-color: #0f172a;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+
+  .section-title { margin: 0 0 6px; font-size: 1.22rem; font-weight: 800; }
+  .section-desc { margin: 0 0 16px; color: var(--muted); font-size: 0.94rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
+
+  .letter-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .letter-chip {
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 14px;
+    padding: 9px 6px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 800;
+  }
+
+  .letter-chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .letter-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .big-letters { font-size: 2.8rem; font-weight: 900; color: var(--primary); direction: ltr; line-height: 1.1; }
+  .action-box { background: var(--soft-amber); border: 1px solid #fcd34d; border-radius: 14px; padding: 14px; }
+  .story-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .en-text { direction: ltr; text-align: left; font-weight: 700; color: #0f172a; margin: 6px 0; }
+
+  .ck-banner {
+    background: linear-gradient(135deg, #fef3c7, #e0f2fe);
+    border: 2px dashed var(--primary);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .word-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+    background: #fff;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .word-card:hover { transform: translateY(-3px); }
+  .word-label { font-size: 1.12rem; font-weight: 800; direction: ltr; margin-top: 6px; }
+
+  .tag { display: inline-block; font-size: 0.74rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; margin-top: 4px; }
+  .tag-spelling { background: #dbeafe; color: #1e40af; }
+  .tag-oral { background: #dcfce7; color: #166534; }
+
+  .audio-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .audio-btn.secondary { background: #334155; }
+  .audio-btn.slow { background: #0284c7; }
+  .audio-btn.success { background: var(--success); }
+
+  input[type="text"], input[type="number"], textarea, select {
+    padding: 9px 13px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.96rem;
+    font-weight: 600;
+    font-family: inherit;
+  }
+
+  .feedback { margin-top: 9px; font-weight: 700; min-height: 22px; }
+  .feedback.ok { color: var(--success); }
+  .feedback.hint { color: var(--warn); }
+
+  .match-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .match-layout { grid-template-columns: 1fr; } }
+
+  .match-item {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .match-item.selected { border-color: var(--primary); background: var(--soft-blue); }
+  .match-item.matched { border-color: var(--success); background: var(--soft-green); }
+
+  .tiles-pool, .sentence-drop {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 50px;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px dashed #94a3b8;
+    background: #f8fafc;
+    margin: 10px 0;
+  }
+
+  .word-tile {
+    background: #fff;
+    border: 2px solid var(--primary);
+    color: var(--ink);
+    padding: 7px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1rem;
+    direction: ltr;
+    cursor: pointer;
+  }
+
+  .dots-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 8px 0; min-height: 26px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+  .quiz-box { border: 1px solid var(--border); border-radius: 16px; padding: 16px; background: #fcfdff; margin-bottom: 12px; }
+  .options-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .opt-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .opt-btn:hover { border-color: var(--primary); background: var(--soft-blue); }
+
+  .maze-scene {
+    background: linear-gradient(135deg, #e0f2fe, #fef9c3, #dcfce7);
+    border: 2px solid #93c5fd;
+    border-radius: 18px;
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .maze-cell {
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px dashed #64748b;
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .maze-cell:hover { transform: scale(1.04); border-color: var(--primary); }
+  .maze-cell.found { background: #bbf7d0; border-color: var(--success); border-style: solid; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 10px; text-align: right; }
+  th { background: #f1f5f9; font-weight: 800; }
+  .crown-badge { background: #fef08a; color: #854d0e; padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">AB</div>
+      <div>
+        <h1>الكتاب التفاعلي الشامل — Interactive Storybook</h1>
+        <p>English • Math • Science • Daily Review • Games • Owner & Parents</p>
+      </div>
+    </div>
+    <div class="top-controls">
+      <button class="pill-btn active" id="nav-english" onclick="switchSubject('english')">English</button>
+      <button class="pill-btn" id="nav-math" onclick="switchSubject('math')">Math</button>
+      <button class="pill-btn" id="nav-science" onclick="switchSubject('science')">Science</button>
+      <button class="pill-btn" id="nav-daily" onclick="switchSubject('daily')">Daily Review (EN)</button>
+      <button class="pill-btn" id="nav-games" onclick="switchSubject('games')">Games</button>
+      <button class="pill-btn" id="nav-owner" onclick="switchSubject('owner')">الطلاب & Owner</button>
+      <button class="pill-btn" id="nav-parents" onclick="switchSubject('parents')">ملاحظات الأهل</button>
+      <div class="stars-box">⭐ <span id="stars-count">0</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="student-bar">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+    <strong>الطالب الحالي:</strong>
+    <span id="current-student-label" style="color:var(--primary);font-weight:800;">زائر (Guest)</span>
+    <input type="text" id="student-login-input" placeholder="اكتب اسم الطالب للدخول..." style="min-width:190px;" />
+    <button class="audio-btn" onclick="loginStudent()">تسجيل دخول الطالب</button>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+    <button class="pill-btn" onclick="showInstallTip()">📲 تثبيت التطبيق على الهاتف (PWA)</button>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- ==================== 1. ENGLISH ==================== -->
+  <section id="subject-english" class="panel active">
+    <div class="sub-nav">
+      <button class="sub-tab active" data-etab="letters" onclick="switchEnglishTab('letters')">الحروف والقصص والإملاء</button>
+      <button class="sub-tab" data-etab="first-letter" onclick="switchEnglishTab('first-letter')">كتابة أول حرف</button>
+      <button class="sub-tab" data-etab="matching" onclick="switchEnglishTab('matching')">توصيل الصورة بالكلمة (14)</button>
+      <button class="sub-tab" data-etab="words" onclick="switchEnglishTab('words')">بنك الكلمات</button>
+      <button class="sub-tab" data-etab="sentences" onclick="switchEnglishTab('sentences')">ترتيب الكلمات والجمل</button>
+    </div>
+
+    <div id="etab-letters" class="panel active">
+      <div class="card">
+        <h2 class="section-title">الحروف الصوتية، الحركة (Action)، القصة، والإملاء تحت كل حرف</h2>
+        <div class="letter-strip" id="letter-strip"></div>
+        <div class="ck-banner">
+          <div>
+            <strong>قاعدة C + K = /k/ ("ck, ck, ck")</strong>
+            <div style="font-size:0.9rem;color:#334155;">حرفا C و K معاً ينطقان صوتاً واحداً واضحاً /k/ مع النقر بالأصابع كالكاستانيت.</div>
+          </div>
+          <button class="audio-btn" onclick="speakEnglish('ck, ck, ck. C and K together say kuh.', 0.85)">🔊 اسمع C + K</button>
+        </div>
+        <div id="letter-detail-container"></div>
+      </div>
+    </div>
+
+    <div id="etab-first-letter" class="panel">
+      <div class="card">
+        <h2 class="section-title">كتابة أول حرف (Missing First Letter)</h2>
+        <p class="section-desc">استمع للكلمة وانظر للصورة واكتب الحرف الأول الناقص (egg, tiger, net, horse, tree).</p>
+        <div class="grid-3" id="first-letter-grid"></div>
+      </div>
+    </div>
+
+    <div id="etab-matching" class="panel">
+      <div class="card">
+        <h2 class="section-title">توصيل الصورة بالكلمة مع الاستماع (14 كلمة)</h2>
+        <button class="pill-btn" onclick="resetMatching()" style="margin-bottom:12px;">🔄 إعادة ترتيب</button>
+        <div class="match-layout">
+          <div><h3>الكلمات</h3><div id="match-words-col"></div></div>
+          <div><h3>الصور</h3><div id="match-pics-col"></div></div>
+        </div>
+        <div id="match-feedback" class="feedback"></div>
+      </div>
+    </div>
+
+    <div id="etab-words" class="panel">
+      <div class="card">
+        <h2 class="section-title">بنك الكلمات المصورة (انقر لسماع النطق)</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <button class="pill-btn active" id="filter-all" onclick="renderWordBank('all')">الكل</button>
+          <button class="pill-btn" id="filter-spelling" onclick="renderWordBank('spelling')">تهجئة (Spelling)</button>
+          <button class="pill-btn" id="filter-oral" onclick="renderWordBank('oral')">شفوي وتوصيل (Oral)</button>
+        </div>
+        <div class="grid-3" id="word-bank-grid"></div>
+      </div>
+    </div>
+
+    <div id="etab-sentences" class="panel">
+      <div class="card">
+        <h2 class="section-title">ترتيب الكلمات لتكوين الجمل (Word Ordering)</h2>
+        <div id="sentence-builder-area"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. MATH ==================== -->
+  <section id="subject-math" class="panel">
+    <div class="sub-nav">
+      <button class="sub-tab active" data-mtab="numbers" onclick="switchMathTab('numbers')">الأرقام 1–10</button>
+      <button class="sub-tab" data-mtab="complete-match" onclick="switchMathTab('complete-match')">Complete وCount وتوصيل</button>
+      <button class="sub-tab" data-mtab="bank40" onclick="switchMathTab('bank40')">بنك الـ 40 سؤالاً</button>
+      <button class="sub-tab" data-mtab="test20" onclick="switchMathTab('test20')">اختبار ما بعد الشرح (20 سؤالاً)</button>
+    </div>
+
+    <div id="mtab-numbers" class="panel active">
+      <div class="card">
+        <h2 class="section-title">الأرقام من 1 إلى 10 (انقر على الرقم لسماعه)</h2>
+        <div class="grid-3" id="numbers-1-10-grid"></div>
+      </div>
+    </div>
+
+    <div id="mtab-complete-match" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="section-title">إكمال التسلسل (Complete)</h3>
+          <div id="math-complete-box"></div>
+        </div>
+        <div class="card">
+          <h3 class="section-title">العدّ واختيار الرقم (Count)</h3>
+          <div id="math-count-box"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="section-title">توصيل العدد بالرسم (Match)</h3>
+        <div id="math-match-box"></div>
+      </div>
+    </div>
+
+    <div id="mtab-bank40" class="panel">
+      <div class="card">
+        <h2 class="section-title">بنك أسئلة الماث التفاعلي (40 سؤالاً مع الاستماع)</h2>
+        <div id="math-bank40-container"></div>
+      </div>
+    </div>
+
+    <div id="mtab-test20" class="panel">
+      <div class="card">
+        <h2 class="section-title">اختبار ما بعد الشرح (20 سؤالاً)</h2>
+        <div id="math-test20-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SCIENCE ==================== -->
+  <section id="subject-science" class="panel">
+    <div class="sub-nav">
+      <button class="sub-tab active" data-stab="senses" onclick="switchScienceTab('senses')">الحواس الخمس & التسجيل الصوتي</button>
+      <button class="sub-tab" data-stab="colors" onclick="switchScienceTab('colors')">مختبر الألوان والأغنية</button>
+      <button class="sub-tab" data-stab="animals" onclick="switchScienceTab('animals')">الحيوانات (Elephant, Dog, Bat, Monkey)</button>
+      <button class="sub-tab" data-stab="sci-quiz" onclick="switchScienceTab('sci-quiz')">تحديات وأسئلة الساينس (25 سؤالاً)</button>
+    </div>
+
+    <div id="stab-senses" class="panel active">
+      <div class="card">
+        <h2 class="section-title">الحواس الخمس — التركيز على I و with + التسجيل الصوتي</h2>
+        <div class="grid-2">
+          <div class="story-box">
+            <p class="en-text" style="font-size:1.15rem;"><strong>I</strong> can <strong>hear</strong> <strong>with</strong> my <strong>ear</strong>.</p>
+            <p>أنا أستطيع السماع <strong>بواسطة (with)</strong> أذني.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="audio-btn" onclick="speakEnglish('I can hear with my ear.', 0.9)">🔊 استمع للجملة</button>
+              <button class="audio-btn slow" onclick="speakEnglish('I... with... hear... ear.', 0.75)">🐢 ركز على I و with</button>
+            </div>
+          </div>
+          <div class="story-box">
+            <p class="en-text" style="font-size:1.15rem;"><strong>I</strong> can <strong>smell</strong> <strong>with</strong> my <strong>nose</strong>.</p>
+            <p>أنا أستطيع الشم <strong>بواسطة (with)</strong> أنفي.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="audio-btn" onclick="speakEnglish('I can smell with my nose.', 0.9)">🔊 استمع للجملة</button>
+              <button class="audio-btn slow" onclick="speakEnglish('I... with... smell... nose.', 0.75)">🐢 ركز على I و with</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-box" style="margin-top:14px;">
+          <strong>🎵 أغنية الحواس الخمس (Senses Song):</strong>
+          <p class="en-text">I, I, I can hear with my ear! With my ear, loud and clear!<br>I, I, I can smell with my nose! Smell a yummy cake and a pretty rose!</p>
+          <button class="audio-btn" onclick="speakEnglish('I, I, I can hear with my ear! With my ear, loud and clear! I, I, I can smell with my nose! Smell a yummy cake and a pretty rose!', 0.9)">🔊 استمع للأغنية</button>
+        </div>
+
+        <div class="card" style="margin-top:14px;background:#f8fafc;">
+          <h3 class="section-title" style="font-size:1.05rem;">🎙️ استوديو تسجيل صوت الطالب (Record Your Voice)</h3>
+          <p class="section-desc">اضغط «ابدأ التسجيل» وانطق: <em>"I can hear with my ear."</em> أو <em>"I can smell with my nose."</em></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="audio-btn" onclick="startRecording()">🎙️ ابدأ التسجيل</button>
+            <button class="audio-btn secondary" onclick="stopRecording()">⏹️ إيقاف</button>
+          </div>
+          <audio id="recorded-audio" controls style="margin-top:10px;display:none;width:100%;"></audio>
+          <div id="rec-status" class="feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="stab-colors" class="panel">
+      <div class="card">
+        <h2 class="section-title">مختبر الألوان (Colors Lab)</h2>
+        <div class="action-box">
+          <strong>🎵 أغنية الألوان (Colors Song):</strong>
+          <p class="en-text">Red apple, yellow sun, blue sky for everyone! Green tree, orange ball, I love colors one and all!</p>
+          <button class="audio-btn" onclick="speakEnglish('Red apple, yellow sun, blue sky for everyone! Green tree, orange ball, I love colors one and all!', 0.9)">🔊 استمع لأغنية الألوان</button>
+        </div>
+        <div class="grid-3" id="colors-grid"></div>
+      </div>
+    </div>
+
+    <div id="stab-animals" class="panel">
+      <div class="card">
+        <h2 class="section-title">الحيوانات (Elephant, Dog, Bat, Monkey)</h2>
+        <div class="grid-2" id="animals-grid"></div>
+      </div>
+    </div>
+
+    <div id="stab-sci-quiz" class="panel">
+      <div class="card">
+        <h2 class="section-title">أسئلة وتحديات الساينس (25 سؤالاً — املأ الفراغ واختيار)</h2>
+        <div id="science-quiz-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. DAILY REVIEW (ENGLISH ONLY) ==================== -->
+  <section id="subject-daily" class="panel" dir="ltr">
+    <div class="card">
+      <h2 class="section-title">Daily Review — English Only</h2>
+      <p class="section-desc">Tap any learned word or sentence to listen and practice every day in pure English.</p>
+      <div class="grid-2">
+        <div class="story-box">
+          <h3>Today's Learned Words</h3>
+          <div class="grid-3" id="daily-words-grid"></div>
+        </div>
+        <div class="story-box">
+          <h3>Today's Learned Sentences</h3>
+          <div id="daily-sentences-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. GAMES HUB ==================== -->
+  <section id="subject-games" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="section-title">🧩 اللعبة 1: بازل ترتيب الحروف لتكوين الكلمة</h2>
+        <p class="section-desc">رتّب الحروف المبعثرة لتكوين الكلمة الصحيحة واستمع إليها.</p>
+        <div id="word-puzzle-game"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">🔍 اللعبة 2: لغز البحث عن الكلمة داخل الصورة</h2>
+        <p class="section-desc">استمع للكلمة المطلوبة وابحث عنها داخل مشهد اللغز واضغط عليها!</p>
+        <div id="picture-hunt-game"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. STUDENTS & OWNER DASHBOARD ==================== -->
+  <section id="subject-owner" class="panel">
+    <div class="card">
+      <h2 class="section-title">👑 لوحة تحكم الـ Owner ومتابعة الطلاب (27+ طالباً)</h2>
+      <p class="section-desc">هنا تظهر أسماء الطلاب، وقت الدخول، السكور، وعدد النجوم، مع تتويج المتصدر الأول.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <button class="audio-btn" onclick="seedDemoClass27()">إضافة قائمة صف تجريبية (27 طالباً)</button>
+        <button class="audio-btn secondary" onclick="exportRosterCSV()">تصدير سجل الطلاب (CSV)</button>
+        <button class="pill-btn" onclick="toggleCloudGuide()">⚙️ إعداد الربط السحابي (Supabase) للهواتف المختلفة</button>
+      </div>
+
+      <div id="cloud-guide-box" style="display:none;margin-bottom:14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;padding:14px;">
+        <p style="margin-top:0;"><strong>ربط السحابة (Supabase) لمتابعة 70+ طالباً من هواتف مختلفة:</strong></p>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label><strong>مزوّد السحابة:</strong></label><br>
+            <select id="cloud-provider-sel" style="width:100%;margin-top:4px;">
+              <option value="none">وضع محلي فقط (LocalStorage)</option>
+              <option value="supabase">Supabase REST API</option>
+              <option value="firebase">Firebase Firestore REST</option>
+            </select>
+          </div>
+          <div>
+            <label><strong>رابط Endpoint / Project URL:</strong></label><br>
+            <input type="text" id="cloud-url-input" placeholder="https://ylpzrvmitghvkdwlxldb.supabase.co/rest/v1/students" style="width:100%;margin-top:4px;" dir="ltr" />
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label><strong>API Key / anon key (Supabase):</strong></label><br>
+          <input type="text" id="cloud-key-input" placeholder="eyJ..." style="width:100%;margin-top:4px;" dir="ltr" />
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="audio-btn" onclick="saveCloudConfigAndSync()">حفظ الإعدادات ومزامنة الآن</button>
+          <button class="pill-btn" onclick="pullRosterFromCloud()">🔄 سحب بيانات الطلاب من السحابة</button>
+        </div>
+        <div id="cloud-sync-status" class="feedback"></div>
+      </div>
+
+      <div id="owner-table-wrap"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. PARENTS FEEDBACK ==================== -->
+  <section id="subject-parents" class="panel">
+    <div class="card">
+      <h2 class="section-title">💬 ملاحظات واقتراحات الأهالي</h2>
+      <p class="section-desc">يسعدنا سماع آراء أولياء الأمور وما يفضلون إضافته على التطبيق.</p>
+      <div class="grid-2">
+        <div>
+          <div style="margin-bottom:10px;">
+            <label><strong>اسم ولي الأمر / اسم الطالب:</strong></label><br>
+            <input type="text" id="parent-name-input" placeholder="مثال: والدة الطالب ريان" style="width:100%;margin-top:4px;" />
+          </div>
+          <div style="margin-bottom:10px;">
+            <label><strong>الملاحظة أو الاقتراح:</strong></label><br>
+            <textarea id="parent-msg-input" rows="4" placeholder="اكتب اقتراحك هنا..." style="width:100%;margin-top:4px;"></textarea>
+          </div>
+          <button class="audio-btn" onclick="submitParentFeedback()">إرسال الملاحظة</button>
+          <div id="parent-fb-status" class="feedback"></div>
+        </div>
+        <div>
+          <h3>الاقتراحات المستلمة</h3>
+          <div id="parents-feedback-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ---------------- 1. Audio Engine ---------------- */
+let cachedVoices = [];
+function loadVoices() {
+  if ("speechSynthesis" in window) cachedVoices = window.speechSynthesis.getVoices() || [];
+}
+if ("speechSynthesis" in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+function pickEnglishVoice() {
+  if (!cachedVoices.length && "speechSynthesis" in window) cachedVoices = window.speechSynthesis.getVoices() || [];
+  return cachedVoices.find(v => /en-US/i.test(v.lang)) || cachedVoices.find(v => /^en/i.test(v.lang)) || null;
+}
+function playChime() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.frequency.value = 560;
+    g.gain.setValueAtTime(0.06, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.1);
+  } catch (e) {}
+}
+function speakEnglish(text, rate = 0.94) {
+  if (!text) return;
+  playChime();
+  if (!("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const parts = String(text).split(/(?<=[.!?])\s+/).filter(Boolean);
+    const voice = pickEnglishVoice();
+    (parts.length ? parts : [String(text)]).forEach(part => {
+      const u = new SpeechSynthesisUtterance(part);
+      u.lang = "en-US";
+      u.rate = rate;
+      if (voice) u.voice = voice;
+      window.speechSynthesis.speak(u);
+    });
+  } catch (e) {}
+}
+
+/* ---------------- 2. Visual SVG Helper ---------------- */
+const PALETTE = ["#fde68a", "#bae6fd", "#bbf7d0", "#fecdd3", "#e9d5ff", "#fed7aa"];
+function svgBadge(label, idx = 0) {
+  const bg = PALETTE[idx % PALETTE.length];
+  const safe = String(label).slice(0, 14);
+  return `<svg width="104" height="64" viewBox="0 0 104 64" style="display:block;margin:0 auto;">
+    <rect x="3" y="3" width="98" height="58" rx="14" fill="${bg}" stroke="#334155" stroke-width="2" />
+    <circle cx="18" cy="17" r="5" fill="#fff" opacity="0.7" />
+    <text x="52" y="39" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a" font-family="Arial, sans-serif">${safe}</text>
+  </svg>`;
+}
+
+/* ---------------- 3. Student Roster, Score, Stars & Badges Engine ---------------- */
+const STORAGE_KEY_ROSTER = "yassra_roster_v4";
+const STORAGE_KEY_ACTIVE = "yassra_active_student_v4";
+
+function getTodayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function getWeekKey() {
+  const d = new Date();
+  const oneJan = new Date(d.getFullYear(), 0, 1);
+  const weekNum = Math.ceil((((d - oneJan) / 86400000) + oneJan.getDay() + 1) / 7);
+  return `${d.getFullYear()}-W${String(weekNum).padStart(2, "0")}`;
+}
+
+function createEmptyStudentRecord(name) {
+  const today = getTodayKey();
+  const week = getWeekKey();
+  return {
+    name,
+    lastLogin: new Date().toLocaleString("ar-EG"),
+    totalScore: 0,
+    stars: 0,
+    completedQuestionIds: [],
+    daily: { dayKey: today, score: 0, stars: 0 },
+    weekly: { weekKey: week, score: 0, stars: 0 },
+    history: []
+  };
+}
+
+function normalizeStudentRecord(raw) {
+  const base = createEmptyStudentRecord(raw.name || "طالب");
+  const today = getTodayKey();
+  const week = getWeekKey();
+
+  const merged = {
+    ...base,
+    ...raw,
+    totalScore: Number(raw.totalScore ?? raw.total_score ?? raw.score ?? 0),
+    stars: Number(raw.stars ?? 0),
+    completedQuestionIds: Array.isArray(raw.completedQuestionIds) ? raw.completedQuestionIds : [],
+    history: Array.isArray(raw.history) ? raw.history : []
+  };
+
+  const incomingDailyScore = Number(raw.daily?.score ?? raw.daily_score ?? 0);
+  if (!raw.daily || raw.daily.dayKey !== today) {
+    merged.daily = { dayKey: today, score: incomingDailyScore, stars: Number(raw.daily?.stars ?? 0) };
+  } else {
+    merged.daily = { dayKey: today, score: Number(raw.daily.score || 0), stars: Number(raw.daily.stars || 0) };
+  }
+
+  const incomingWeeklyScore = Number(raw.weekly?.score ?? raw.weekly_score ?? 0);
+  if (!raw.weekly || raw.weekly.weekKey !== week) {
+    merged.weekly = { weekKey: week, score: incomingWeeklyScore, stars: Number(raw.weekly?.stars ?? 0) };
+  } else {
+    merged.weekly = { weekKey: week, score: Number(raw.weekly.score || 0), stars: Number(raw.weekly.stars || 0) };
+  }
+
+  return merged;
+}
+
+let roster = (JSON.parse(localStorage.getItem(STORAGE_KEY_ROSTER) || "[]")).map(normalizeStudentRecord);
+let currentStudentName = localStorage.getItem(STORAGE_KEY_ACTIVE) || "زائر (Guest)";
+let leaderboardPeriod = "all";
+
+function saveRoster(shouldSync = true) {
+  localStorage.setItem(STORAGE_KEY_ROSTER, JSON.stringify(roster));
+  renderOwnerTable();
+  if (shouldSync && typeof syncRosterToCloud === "function") syncRosterToCloud();
+}
+
+function getActiveStudentRecord() {
+  if (currentStudentName === "زائر (Guest)") return null;
+  let rec = roster.find(r => r.name === currentStudentName);
+  if (!rec) {
+    rec = createEmptyStudentRecord(currentStudentName);
+    roster.push(rec);
+  }
+  return normalizeStudentRecord(rec);
+}
+
+function computeStarTierBadge(starsCount) {
+  if (starsCount >= 50) return "💎 بطل الماس (50+ ⭐)";
+  if (starsCount >= 25) return "🏆 نجم ذهبي (25+ ⭐)";
+  if (starsCount >= 10) return "🥈 نجم فضي (10+ ⭐)";
+  return "🌱 نجم ناشئ";
+}
+
+function updateStudentHeader() {
+  document.getElementById("current-student-label").textContent = currentStudentName;
+  const rec = getActiveStudentRecord();
+  const displayStars = rec ? rec.stars : 0;
+  const displayScore = rec ? rec.totalScore : 0;
+  const dailyScore = rec ? rec.daily.score : 0;
+  const weeklyScore = rec ? rec.weekly.score : 0;
+  document.getElementById("stars-count").innerHTML =
+    `${displayStars} ⭐ | السكور الكلي: ${displayScore} (اليوم: ${dailyScore} • الأسبوع: ${weeklyScore})`;
+}
+
+function loginStudent() {
+  const inp = document.getElementById("student-login-input");
+  const name = inp.value.trim();
+  if (!name) return;
+  currentStudentName = name;
+  localStorage.setItem(STORAGE_KEY_ACTIVE, name);
+  let rec = roster.find(r => r.name === name);
+  if (!rec) {
+    rec = createEmptyStudentRecord(name);
+    roster.push(rec);
+  } else {
+    rec = normalizeStudentRecord(rec);
+    rec.lastLogin = new Date().toLocaleString("ar-EG");
+    const idx = roster.findIndex(r => r.name === name);
+    roster[idx] = rec;
+  }
+  inp.value = "";
+  saveRoster(true);
+  updateStudentHeader();
+}
+
+function awardActivityReward(points = 10, starsDelta = 1, activityId = null, eventLabel = "إجابة صحيحة") {
+  if (currentStudentName === "زائر (Guest)") {
+    updateStudentHeader();
+    return { awarded: true, reason: "guest" };
+  }
+
+  let rec = getActiveStudentRecord();
+  const idx = roster.findIndex(r => r.name === currentStudentName);
+
+  if (activityId && rec.completedQuestionIds.includes(activityId)) {
+    return { awarded: false, reason: "already_solved" };
+  }
+
+  if (activityId) {
+    rec.completedQuestionIds.push(activityId);
+  }
+
+  rec.totalScore += Number(points);
+  rec.stars += Number(starsDelta);
+  rec.daily.score += Number(points);
+  rec.daily.stars += Number(starsDelta);
+  rec.weekly.score += Number(points);
+  rec.weekly.stars += Number(starsDelta);
+  rec.lastLogin = new Date().toLocaleString("ar-EG");
+  rec.history.unshift({
+    date: new Date().toLocaleString("ar-EG"),
+    week: rec.weekly.weekKey,
+    eventLabel,
+    points: Number(points),
+    starsEarned: Number(starsDelta)
+  });
+  if (rec.history.length > 40) rec.history.length = 40;
+
+  if (idx >= 0) roster[idx] = rec;
+  else roster.push(rec);
+
+  saveRoster(true);
+  updateStudentHeader();
+  return { awarded: true, reason: "ok" };
+}
+
+function addStars(n = 1, activityId = null, eventLabel = "إنجاز") {
+  return awardActivityReward(n * 10, n, activityId, eventLabel);
+}
+
+function seedDemoClass27() {
+  const names = [
+    "ريان", "ميرال", "أمير", "زينو", "سارة", "عمر", "ليان", "آدم", "جود",
+    "كريم", "تالين", "يوسف", "ملك", "حمزة", "نور", "مازن", "سلمى", "زياد",
+    "حلا", "فارس", "جنى", "طلال", "لينا", "باسل", "مريم", "راكان", "شهد"
+  ];
+  names.forEach((n, i) => {
+    if (!roster.find(r => r.name === n)) {
+      const rec = createEmptyStudentRecord(n);
+      const st = ((i * 3 + 2) % 28) + 2;
+      rec.stars = st;
+      rec.totalScore = st * 10;
+      rec.daily.score = ((i % 6) + 1) * 10;
+      rec.daily.stars = (i % 6) + 1;
+      rec.weekly.score = ((i % 10) + 2) * 10;
+      rec.weekly.stars = (i % 10) + 2;
+      rec.lastLogin = "اليوم";
+      roster.push(rec);
+    }
+  });
+  saveRoster(true);
+}
+
+function setLeaderboardPeriod(period) {
+  leaderboardPeriod = period;
+  renderOwnerTable();
+}
+
+function getStudentMetric(s, period) {
+  const normS = normalizeStudentRecord(s);
+  if (period === "daily") return { score: normS.daily.score, stars: normS.daily.stars };
+  if (period === "weekly") return { score: normS.weekly.score, stars: normS.weekly.stars };
+  return { score: normS.totalScore, stars: normS.stars };
+}
+
+function renderOwnerTable() {
+  const wrap = document.getElementById("owner-table-wrap");
+  if (!roster.length) {
+    wrap.innerHTML = `<p style="color:var(--muted);">لم يسجل أي طالب دخوله بعد. اطلبي من الطلاب كتابة أسمائهم في الأعلى أو اضغطي زر الصف التجريبي.</p>`;
+    return;
+  }
+
+  const normalized = roster.map(normalizeStudentRecord);
+  const sorted = [...normalized].sort((a, b) => {
+    const ma = getStudentMetric(a, leaderboardPeriod);
+    const mb = getStudentMetric(b, leaderboardPeriod);
+    return mb.score - ma.score || mb.stars - ma.stars;
+  });
+
+  const periodLabel = leaderboardPeriod === "daily" ? "سكور اليوم" : leaderboardPeriod === "weekly" ? "سكور الأسبوع" : "السكور الكلي";
+
+  wrap.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <button class="pill-btn ${leaderboardPeriod === "all" ? "active" : ""}" onclick="setLeaderboardPeriod('all')">📊 تراكمي كلي (لا يضيع مع التحديثات)</button>
+      <button class="pill-btn ${leaderboardPeriod === "daily" ? "active" : ""}" onclick="setLeaderboardPeriod('daily')">☀️ سكور اليوم (يتجدد تلقائياً كل يوم)</button>
+      <button class="pill-btn ${leaderboardPeriod === "weekly" ? "active" : ""}" onclick="setLeaderboardPeriod('weekly')">📅 سكور الأسبوع (يتجدد تلقائياً كل أسبوع)</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>الترتيب</th>
+          <th>اسم الطالب</th>
+          <th>الرتبة / الشارة</th>
+          <th>${periodLabel}</th>
+          <th>النجوم ⭐</th>
+          <th>آخر دخول</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${sorted.map((s, idx) => {
+          const m = getStudentMetric(s, leaderboardPeriod);
+          return `
+            <tr>
+              <td>${idx === 0 ? '<span class="crown-badge">👑 الأول</span>' : idx + 1}</td>
+              <td><strong>${s.name}</strong></td>
+              <td>${computeStarTierBadge(s.stars)}</td>
+              <td><strong>${m.score}</strong></td>
+              <td>${m.stars} ⭐</td>
+              <td>${s.lastLogin}</td>
+            </tr>
+          `;
+        }).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+function exportRosterCSV() {
+  const rows = [
+    ["Name", "TotalScore", "Stars", "DailyScore", "WeeklyScore", "LastLogin"],
+    ...roster.map(r => {
+      const n = normalizeStudentRecord(r);
+      return [n.name, n.totalScore, n.stars, n.daily.score, n.weekly.score, n.lastLogin];
+    })
+  ];
+  const csv = rows.map(r => r.join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "students-roster-v4.csv";
+  a.click();
+}
+
+function toggleCloudGuide() {
+  const box = document.getElementById("cloud-guide-box");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+}
+
+function showInstallTip() {
+  alert("لتثبيت المنصة كتطبيق على الهاتف مجاناً:\n1. افتحي رابط موقعكِ على GitHub Pages.\n2. أرسلي الرابط للأهالي على الواتساب.\n3. يفتح ولي الأمر الرابط في المتصفح ويضغط (إضافة إلى الشاشة الرئيسية / Add to Home Screen) فتنزل أيقونة التطبيق مباشرة!");
+}
+
+/* ---------------- 4. English Curriculum ---------------- */
+const SPELLING_SET = new Set(["rat", "bat", "cat", "ant", "hat", "net", "car", "tree"]);
+const LETTERS_DATA = [
+  { key: "Ss", sound: "/s/", actionEn: "Weave your hand like a snake saying 'ssssss... sa, sa, sa'.", actionAr: "يحرّك الطفل يده كالأفعى مع صوت واضح: «سسسس... سا، سا، سا».", actionAudio: "sssss, sa, sa, sa", storyEn: "Sam went to the garden. A snake came out of the grass saying 'sssss... sa, sa, sa!'", storyAr: "ذهب سام إلى الجنينة، فخرجت أفعى من العشب وهي تقول: «سسسس... سا، سا، سا!».", words: ["snake", "sat"], dictation: ["sat", "It is a snake."] },
+  { key: "Aa", sound: "/a/", actionEn: "Pretend ants crawl up your arm saying 'a, a, a, a'.", actionAr: "يتظاهر بأن نملاً يزحف على ذراعه: «أ، أ، أ، أ».", actionAudio: "a, a, a, a", storyEn: "On a picnic, ants crawl up Annie's arm and over the blanket: 'a, a, a, ants!'", storyAr: "في نزهة، يزحف النمل على ذراع آني وفوق الغطاء: «أ، أ، أ، نمل!».", words: ["apple", "ant"], dictation: ["ant", "It is an ant."] },
+  { key: "Tt", sound: "/t/", actionEn: "Turn head side to side watching tennis saying 't, t, t, t'.", actionAr: "يحرّك رأسه يميناً ويساراً كأنه يتابع كرة التنس: «ت، ت، ت، ت».", actionAudio: "t, t, t, t", storyEn: "Tom and Tamiko play tennis while the crowd turns their heads: 't, t, t, t!'", storyAr: "يلعب توم وتاميكو التنس والجمهور يحرك رأسه متابعاً الكرة: «ت، ت، ت، ت!».", words: ["tiger", "tree"], dictation: ["tree", "It is a tiger."] },
+  { key: "Ii", sound: "/i/", actionEn: "Say 'ay, ay, ay / i, i, i!' with a surprised voice.", actionAr: "يقول بصوت معبّر: «أي، أي، أي / إي، إي، إي!».", actionAudio: "ay, ay, ay, i, i, i", storyEn: "Zack's little mouse escapes, squeaks 'i, i, i!', and spills ink.", storyAr: "يخرج فأر زاك الصغير من القفص ويصرخ: «إي، إي، إي!» ويسكب الحبر.", words: ["ice", "igloo"], dictation: ["ice", "It is ice."] },
+  { key: "Nn", sound: "/n/", actionEn: "Put arms out like a noisy plane saying 'nnnnnn'.", actionAr: "يمد ذراعيه كأنه طائرة تحلق بصوت: «نننننن».", actionAudio: "nnnnnn", storyEn: "While fishing with Grandpa, Nicola hears a noisy plane: 'nnnnnn!'", storyAr: "أثناء الصيد مع الجد، تمر طائرة مزعجة في السماء: «نننننن!».", words: ["nose", "net"], dictation: ["net", "It is a net."] },
+  { key: "Cc", sound: "/k/", actionEn: "Click fingers like castanets saying 'ck, ck, ck'.", actionAr: "ينقر بأصابعه كالكاستانيت: «ك، ك، ك».", actionAudio: "ck, ck, ck", storyEn: "In Spain, dancers click their wooden castanets happily: 'ck, ck, ck!'", storyAr: "في إسبانيا يرقص الراقصون وينقرون بالكاستانيت بسعادة: «ك، ك، ك!».", words: ["cat", "car"], dictation: ["cat", "It is a cat."] },
+  { key: "Kk", sound: "/k/", actionEn: "Click fingers rhythmically saying 'ck, ck, ck'.", actionAr: "ينقر بإيقاع مرح: «ك، ك، ك».", actionAudio: "ck, ck, ck", storyEn: "Dancers click castanets during a lively celebration: 'ck, ck, ck!'", storyAr: "ينقر الراقصون بالكاستانيت في احتفال جميل: «ك، ك، ك!».", words: ["king", "key"], dictation: ["king", "He is a king."] },
+  { key: "Ee", sound: "/e/", actionEn: "Crack an egg on a pan saying 'e, e, e, e'.", actionAr: "يتظاهر بتكسير بيضة على المقلاة: «إي، إي، إي، إي».", actionAudio: "e, e, e, e", storyEn: "On the farm, Ellie cracks eggs for breakfast: 'e, e, e, e!'", storyAr: "في المزرعة تكسر إيلي البيض للفطور: «إي، إي، إي!».", words: ["egg", "eye"], dictation: ["egg", "It is an egg."] },
+  { key: "Hh", sound: "/h/", actionEn: "Laugh energetically saying 'ha, ha, ha, ha / h, h, h, h'.", actionAr: "يضحك ويتنفس بحيوية: «ها، ها، ها، ها / هـ، هـ، هـ».", actionAudio: "ha, ha, ha, ha", storyEn: "Harriet hops fast in the race and laughs energetically: 'ha, ha, ha, ha!'", storyAr: "تقفز هارييت في السباق وتضحك بحيوية: «ها، ها، ها، ها!».", words: ["hat", "horse"], dictation: ["hat", "It is a hat.", "He is a king."] },
+  { key: "Rr", sound: "/r/", actionEn: "Shake head like a puppy pulling a rag saying 'rrrrrr'.", actionAr: "يهز رأسه كجرو يشد قطعة قماش: «رررررر».", actionAudio: "rrrrrr", storyEn: "Robert's puppy pulls a blanket playfully: 'rrrrrr!'", storyAr: "يجذب جرو روبرت قطعة القماش بمرح: «رررررر!».", words: ["rat", "ring"], dictation: ["rat", "It is a rat."] },
+  { key: "Mm", sound: "/m/", actionEn: "Rub tummy saying 'mmmmmm'.", actionAr: "يمسح بطنه قائلاً: «مممممم».", actionAudio: "mmmmmm", storyEn: "At dinnertime, Marvin smells tasty food and rubs his tummy: 'Mmmmm!'", storyAr: "في وقت العشاء يشم مارفن الطعام اللذيذ ويمسح بطنه: «مممممم!».", words: ["mat", "man", "moon"], dictation: ["mat", "It is a mat."] },
+  { key: "Bb", sound: "/b/", actionEn: "Hit a ball with a bat saying 'b, b, b'.", actionAr: "يضرب الكرة بالمضرب: «ب، ب، ب».", actionAudio: "b, b, b", storyEn: "Ben brings his bat and ball to play outside.", storyAr: "يحضر بن مضربه وكرته للعب في الخارج.", words: ["ball", "bat"], dictation: ["bat", "It is a bat."] },
+  { key: "Dd", sound: "/d/", actionEn: "Beat a drum saying 'd, d, d'.", actionAr: "يعزف على الطبل: «د، د، د».", actionAudio: "d, d, d", storyEn: "David plays his drum happily in the yard: 'd, d, d!'", storyAr: "يعزف ديفيد على طبله بسعادة: «د، د، د!».", words: ["dog", "door"], dictation: ["dog", "It is a dog."] }
+];
+
+const ALL_WORDS = ["apple","ant","ball","bat","snake","sat","tiger","tree","ice","igloo","nose","net","cat","car","king","key","egg","eye","hat","horse","rat","ring","mat","man","moon","dog","door"];
+let activeLetterIdx = 0;
+
+function renderLetterStrip() {
+  document.getElementById("letter-strip").innerHTML = LETTERS_DATA.map((it, idx) =>
+    `<div class="letter-chip ${idx === activeLetterIdx ? "active" : ""}" onclick="activeLetterIdx=${idx};renderLetterStrip();renderLetterDetail();">${it.key}</div>`
+  ).join("");
+}
+
+function renderLetterDetail() {
+  const item = LETTERS_DATA[activeLetterIdx];
+  const opts = item.dictation.map((d, i) => `<option value="${i}">${d}</option>`).join("");
+  const wordsHtml = item.words.map((w, i) => {
+    const isSp = SPELLING_SET.has(w);
+    return `<div class="word-card" onclick="speakEnglish('${w}',0.9)">
+      ${svgBadge(w, i + activeLetterIdx)}
+      <div class="word-label">${w}</div>
+      <span class="tag ${isSp ? "tag-spelling" : "tag-oral"}">${isSp ? "Spelling" : "Oral"}</span>
+    </div>`;
+  }).join("");
+
+  document.getElementById("letter-detail-container").innerHTML = `
+    <div class="letter-hero">
+      <div><div class="big-letters">${item.key}</div><div>الصوت: <strong>${item.sound}</strong></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="audio-btn" onclick="speakEnglish('${item.key[0]}. ${item.sound}',0.85)">🔊 صوت الحرف</button>
+        <button class="audio-btn slow" onclick="speakEnglish('${item.actionAudio}',0.85)">🏃 صوت الأكشن</button>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="action-box"><strong>الحركة (Action):</strong><p>${item.actionAr}</p><p class="en-text">${item.actionEn}</p></div>
+      <div class="story-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>القصة القصيرة:</strong>
+          <button class="audio-btn secondary" onclick="speakEnglish(\`${item.storyEn}\`,0.92)">🔊 اسمع القصة</button>
+        </div>
+        ${svgBadge("Story " + item.key, activeLetterIdx + 1)}
+        <p>${item.storyAr}</p><p class="en-text">${item.storyEn}</p>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:12px;">${wordsHtml}</div>
+    <div class="quiz-box" style="margin-top:14px;border:2px solid #bfdbfe;">
+      <strong>إملاء الحرف (${item.key}):</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <select id="dict-sel">${opts}</select>
+        <button class="audio-btn" onclick="speakEnglish(LETTERS_DATA[activeLetterIdx].dictation[document.getElementById('dict-sel').value],0.95)">🔊 استمع</button>
+        <button class="audio-btn slow" onclick="speakEnglish(LETTERS_DATA[activeLetterIdx].dictation[document.getElementById('dict-sel').value],0.72)">🐢 بطيء</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        <input type="text" id="dict-inp" placeholder="اكتب ما سمعته..." dir="ltr" />
+        <button class="audio-btn" onclick="checkDictation()">تحقق</button>
+      </div>
+      <div id="dict-fb" class="feedback"></div>
+    </div>
+  `;
+}
+
+function norm(s) { return String(s || "").toLowerCase().replace(/[.,!?']/g, "").replace(/\s+/g, " ").trim(); }
+function checkDictation() {
+  const item = LETTERS_DATA[activeLetterIdx];
+  const selIdx = document.getElementById("dict-sel").value;
+  const target = item.dictation[selIdx];
+  const val = document.getElementById("dict-inp").value;
+  const fb = document.getElementById("dict-fb");
+  if (norm(val) === norm(target)) {
+    const res = addStars(1, `dict-${item.key}-${selIdx}`, `إملاء ${target}`);
+    fb.className = "feedback ok";
+    fb.textContent = res.awarded ? `ممتاز! "${target}" (+10 نقاط / +1 ⭐)` : `أحسنت! "${target}" (محلول مسبقاً)`;
+  } else {
+    fb.className = "feedback hint";
+    fb.textContent = `النموذج الصحيح: "${target}"`;
+  }
+}
+
+const FIRST_LETTERS = [{w:"egg",m:"e"},{w:"tiger",m:"t"},{w:"net",m:"n"},{w:"horse",m:"h"},{w:"tree",m:"t"}];
+function renderFirstLetter() {
+  document.getElementById("first-letter-grid").innerHTML = FIRST_LETTERS.map((it, i) => `
+    <div class="word-card" style="cursor:default;">
+      ${svgBadge(it.w, i)}
+      <div class="word-label"><input type="text" maxlength="1" id="fl-${i}" placeholder="?" dir="ltr" style="width:42px;text-align:center;" />${it.w.slice(1)}</div>
+      <div style="margin-top:8px;display:flex;justify-content:center;gap:6px;">
+        <button class="audio-btn" onclick="speakEnglish('${it.w}',0.9)">🔊</button>
+        <button class="audio-btn secondary" onclick="checkFL(${i})">تحقق</button>
+      </div>
+      <div id="fl-fb-${i}" class="feedback"></div>
+    </div>`).join("");
+}
+function checkFL(i) {
+  const it = FIRST_LETTERS[i];
+  const fb = document.getElementById(`fl-fb-${i}`);
+  if (norm(document.getElementById(`fl-${i}`).value) === it.m) {
+    const res = addStars(1, `fl-${i}-${it.w}`, `أول حرف ${it.w}`);
+    fb.className = "feedback ok";
+    fb.textContent = res.awarded ? `أحسنت! ${it.w} (+10 نقاط / +1 ⭐)` : `أحسنت! ${it.w}`;
+  } else {
+    fb.className = "feedback hint";
+    fb.textContent = `الحرف الأول هو (${it.m.toUpperCase()})`;
+  }
+}
+
+const MATCH_14 = ["sun","star","ant","apple","tiger","ice","nose","car","hat","horse","rat","rabbit","egg","bat"];
+let selMW = null, selMP = null, matched14 = new Set(), shuf14 = [];
+function resetMatching() {
+  selMW = null; selMP = null; matched14 = new Set();
+  shuf14 = [...MATCH_14].sort(() => Math.random() - 0.5);
+  document.getElementById("match-feedback").textContent = "";
+  renderMatching();
+}
+function renderMatching() {
+  document.getElementById("match-words-col").innerHTML = MATCH_14.map(w =>
+    `<div class="match-item ${matched14.has(w)?"matched":""} ${selMW===w?"selected":""}" onclick="speakEnglish('${w}',0.9);if(!matched14.has('${w}')){selMW='${w}';evalM14();renderMatching();}">
+      <strong style="direction:ltr;">${w}</strong><button class="audio-btn" onclick="event.stopPropagation();speakEnglish('${w}',0.9)">🔊</button>
+    </div>`).join("");
+  document.getElementById("match-pics-col").innerHTML = shuf14.map((w, idx) =>
+    `<div class="match-item ${matched14.has(w)?"matched":""} ${selMP===w?"selected":""}" onclick="if(!matched14.has('${w}')){selMP='${w}';evalM14();renderMatching();}">
+      ${svgBadge(w, idx)}<span>${matched14.has(w) ? "✔" : "اختر"}</span>
+    </div>`).join("");
+}
+function evalM14() {
+  if (!selMW || !selMP) return;
+  const fb = document.getElementById("match-feedback");
+  if (selMW === selMP) {
+    matched14.add(selMW);
+    addStars(1, `m14-${selMW}`, `توصيل ${selMW}`);
+    fb.className = "feedback ok";
+    fb.textContent = "توصيل صحيح! (+10 نقاط / +1 ⭐)";
+  } else {
+    fb.className = "feedback hint";
+    fb.textContent = "حاول مرة أخرى.";
+  }
+  selMW = null; selMP = null;
+}
+
+function renderWordBank(filter = "all") {
+  ["all","spelling","oral"].forEach(f => document.getElementById(`filter-${f}`).classList.toggle("active", f === filter));
+  const list = ALL_WORDS.filter(w => filter === "all" ? true : filter === "spelling" ? SPELLING_SET.has(w) : !SPELLING_SET.has(w));
+  document.getElementById("word-bank-grid").innerHTML = list.map((w, i) => `
+    <div class="word-card" onclick="speakEnglish('${w}',0.9)">
+      ${svgBadge(w, i)}<div class="word-label">${w}</div>
+      <span class="tag ${SPELLING_SET.has(w)?"tag-spelling":"tag-oral"}">${SPELLING_SET.has(w)?"Spelling":"Oral"}</span>
+    </div>`).join("");
+}
+
+const SENTENCES = [
+  { s: "I can hop.", w: ["I","can","hop."], ar: "أنا أستطيع أن أقفز." },
+  { s: "I can run.", w: ["I","can","run."], ar: "أنا أستطيع أن أركض." },
+  { s: "I can see a cat.", w: ["I","can","see","a","cat."], ar: "أنا أستطيع أن أرى قطة." },
+  { s: "It is a hat.", w: ["It","is","a","hat."], ar: "إنها قبعة." }
+];
+let sIdx = 0, sPool = [], sChosen = [];
+function initSentencePuzzle(i = 0) { sIdx = i; sChosen = []; sPool = [...SENTENCES[i].w].sort(() => Math.random() - 0.5); renderSentencePuzzle(); }
+function renderSentencePuzzle() {
+  const p = SENTENCES[sIdx];
+  document.getElementById("sentence-builder-area").innerHTML = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      ${SENTENCES.map((_, i) => `<button class="pill-btn ${i===sIdx?"active":""}" onclick="initSentencePuzzle(${i})">جملة ${i+1}</button>`).join("")}
+    </div>
+    <div class="quiz-box">
+      ${svgBadge("Sentence " + (sIdx+1), sIdx)}
+      <p>المعنى: <strong>${p.ar}</strong></p>
+      <button class="audio-btn" onclick="speakEnglish('${p.s}',0.9)">🔊 استمع للجملة</button>
+      <div class="sentence-drop">${sChosen.map((w,i)=>`<button class="word-tile" onclick="sPool.push(sChosen[${i}]);sChosen.splice(${i},1);renderSentencePuzzle();">${w}</button>`).join("")}</div>
+      <div class="tiles-pool">${sPool.map((w,i)=>`<button class="word-tile" onclick="sChosen.push(sPool[${i}]);sPool.splice(${i},1);renderSentencePuzzle();">${w}</button>`).join("")}</div>
+      <button class="audio-btn" onclick="checkSentOrder()">تحقق</button>
+      <div id="sent-fb" class="feedback"></div>
+    </div>`;
+}
+function checkSentOrder() {
+  const fb = document.getElementById("sent-fb");
+  if (norm(sChosen.join(" ")) === norm(SENTENCES[sIdx].s)) {
+    const res = addStars(1, `sent-${sIdx}`, `جملة ${SENTENCES[sIdx].s}`);
+    fb.className = "feedback ok";
+    fb.textContent = res.awarded ? "ممتاز! (+10 نقاط / +1 ⭐)" : "ممتاز!";
+  } else {
+    fb.className = "feedback hint";
+    fb.textContent = "أعد ترتيب الكلمات.";
+  }
+}
+
+/* ---------------- 5. Math ---------------- */
+const NUM_WORDS = ["","one","two","three","four","five","six","seven","eight","nine","ten"];
+function renderNumbers1To10() {
+  document.getElementById("numbers-1-10-grid").innerHTML = Array.from({length:10},(_,i)=>i+1).map(n => `
+    <div class="word-card" onclick="speakEnglish('${n}',0.9)">
+      <div style="font-size:2rem;font-weight:900;color:var(--primary);">${n}</div>
+      <div style="direction:ltr;font-weight:700;">${NUM_WORDS[n]}</div>
+      <div class="dots-wrap">${Array.from({length:n},()=>`<span class="dot"></span>`).join("")}</div>
+      <button class="audio-btn" onclick="event.stopPropagation();speakEnglish('${n}',0.9)">🔊 ${n}</button>
+    </div>`).join("");
+}
+
+let compIdx = 0;
+const COMPS = [{seq:[1,2,"?",4],a:3},{seq:[4,5,6,"?"],a:7},{seq:["?",8,9,10],a:7}];
+function renderMathComplete() {
+  const it = COMPS[compIdx];
+  document.getElementById("math-complete-box").innerHTML = `
+    <div style="font-size:1.4rem;font-weight:900;letter-spacing:8px;direction:ltr;">${it.seq.join(" ")}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+      <button class="audio-btn" onclick="speakEnglish('${it.seq.map(x=>x==='?'?'blank':x).join(', ')}',0.85)">🔊</button>
+      <input type="number" id="m-comp-in" style="width:90px;" />
+      <button class="audio-btn secondary" onclick="if(Number(document.getElementById('m-comp-in').value)===${it.a}){document.getElementById('m-comp-fb').textContent='أحسنت ⭐';addStars(1, 'm-comp-'+compIdx, 'إكمال تسلسل');}else{document.getElementById('m-comp-fb').textContent='حاول مجدداً';}">تحقق</button>
+      <button class="pill-btn" onclick="compIdx=(compIdx+1)%COMPS.length;renderMathComplete()">التالي</button>
+    </div><div id="m-comp-fb" class="feedback ok"></div>`;
+}
+
+let cTarget = 4;
+function renderMathCount() {
+  document.getElementById("math-count-box").innerHTML = `
+    <div class="dots-wrap" style="justify-content:flex-start;">${Array.from({length:cTarget},()=>`<span class="dot"></span>`).join("")}</div>
+    <div class="options-row">${[cTarget, (cTarget%10)+1, ((cTarget+2)%10)+1].map(c =>
+      `<button class="opt-btn" onclick="if(${c}===${cTarget}){document.getElementById('m-cnt-fb').textContent='صحيح ⭐';addStars(1, 'm-cnt-'+cTarget, 'عد أرقام');}else{document.getElementById('m-cnt-fb').textContent='عدّ مجدداً';}">${c}</button>`).join("")}
+      <button class="pill-btn" onclick="cTarget=Math.floor(Math.random()*10)+1;renderMathCount()">جديد</button>
+    </div><div id="m-cnt-fb" class="feedback ok"></div>`;
+}
+
+let mSel = null, mDone = new Set();
+function renderMathMatch() {
+  const nums = [2, 5, 7, 10];
+  document.getElementById("math-match-box").innerHTML = `<div class="grid-2">
+    <div>${nums.map(n=>`<div class="match-item ${mDone.has(n)?"matched":""} ${mSel===n?"selected":""}" onclick="mSel=${n};speakEnglish('${n}',0.9);renderMathMatch()"><strong>${n}</strong></div>`).join("")}</div>
+    <div>${nums.map(n=>`<div class="match-item ${mDone.has(n)?"matched":""}" onclick="if(mSel===${n}){mDone.add(${n});mSel=null;addStars(1, 'm-match-'+${n}, 'توصيل عدد');}renderMathMatch()"><div class="dots-wrap">${Array.from({length:n},()=>`<span class="dot"></span>`).join("")}</div></div>`).join("")}</div>
+  </div>`;
+}
+
+function buildMathQ(count) {
+  return Array.from({length:count},(_,idx) => {
+    const i = idx + 1;
+    const target = (i % 10) + 1;
+    const opts = [target, (target%10)+1, ((target+3)%10)+1].filter((v,a,s)=>s.indexOf(v)===a);
+    return {
+      prompt: i % 2 === 0 ? `سؤال ${i} (استماع): استمع للرقم واختره` : `سؤال ${i} (Count): عدّ النقاط واختر الرقم`,
+      listen: String(target),
+      dots: i % 2 !== 0 ? target : 0,
+      opts,
+      ans: target
+    };
+  });
+}
+
+function renderQuizBlock(list, id, prefix) {
+  document.getElementById(id).innerHTML = list.map((q, idx) => `
+    <div class="quiz-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>${q.prompt}</strong>
+        <button class="audio-btn" onclick="speakEnglish('${q.listen}',0.9)">🔊 استمع</button>
+      </div>
+      ${q.dots ? `<div class="dots-wrap" style="justify-content:flex-start;">${Array.from({length:q.dots},()=>`<span class="dot"></span>`).join("")}</div>` : ""}
+      <div class="options-row">${q.opts.map(o => `<button class="opt-btn" onclick="const f=document.getElementById('${prefix}-${idx}');if(${o}===${q.ans}){f.className='feedback ok';f.textContent='صحيح ⭐';addStars(1, '${prefix}-${idx}', 'سؤال ماث');}else{f.className='feedback hint';f.textContent='الإجابة: ${q.ans}';}">${o}</button>`).join("")}</div>
+      <div id="${prefix}-${idx}" class="feedback"></div>
+    </div>`).join("");
+}
+
+/* ---------------- 6. Science ---------------- */
+let mediaRec = null, recChunks = [];
+async function startRecording() {
+  const st = document.getElementById("rec-status");
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recChunks = [];
+    mediaRec = new MediaRecorder(stream);
+    mediaRec.ondataavailable = e => recChunks.push(e.data);
+    mediaRec.onstop = () => {
+      const blob = new Blob(recChunks, { type: "audio/webm" });
+      const aud = document.getElementById("recorded-audio");
+      aud.src = URL.createObjectURL(blob);
+      aud.style.display = "block";
+      st.className = "feedback ok";
+      st.textContent = "تم التسجيل! اضغط تشغيل للاستماع لصوتك ⭐";
+      addStars(1, "sci-rec", "تسجيل صوتي");
+    };
+    mediaRec.start();
+    st.className = "feedback hint";
+    st.textContent = "جاري التسجيل... انطق الجملة الآن!";
+  } catch (e) {
+    st.className = "feedback hint";
+    st.textContent = "يرجى السماح بالوصول للميكروفون من المتصفح.";
+  }
+}
+function stopRecording() { if (mediaRec && mediaRec.state !== "inactive") mediaRec.stop(); }
+
+const COLORS_DATA = [
+  { name: "Red", hex: "#ef4444", sent: "It is a red apple." },
+  { name: "Blue", hex: "#3b82f6", sent: "The sky is blue." },
+  { name: "Yellow", hex: "#eab308", sent: "The sun is yellow." },
+  { name: "Green", hex: "#22c55e", sent: "The tree is green." },
+  { name: "Orange", hex: "#f97316", sent: "It is an orange ball." },
+  { name: "Purple", hex: "#a855f7", sent: "It is a purple hat." }
+];
+function renderColors() {
+  document.getElementById("colors-grid").innerHTML = COLORS_DATA.map(c => `
+    <div class="word-card" onclick="speakEnglish('${c.name}. ${c.sent}',0.9)">
+      <div style="height:54px;border-radius:12px;background:${c.hex};"></div>
+      <div class="word-label">${c.name}</div>
+      <div style="font-size:0.85rem;direction:ltr;">${c.sent}</div>
+    </div>`).join("");
+}
+
+const ANIMALS_DATA = [
+  { name: "Elephant", fact: "An elephant is big and has a long trunk.", ar: "الفيل كبير وله خرطوم طويل." },
+  { name: "Dog", fact: "A dog is a friendly pet that barks.", ar: "الكلب حيوان أليف لطيف." },
+  { name: "Bat", fact: "A bat can fly at night.", ar: "الخفاش يستطيع الطيران ليلاً." },
+  { name: "Monkey", fact: "A monkey likes bananas and climbs trees.", ar: "القرد يحب الموز ويتسلق الأشجار." }
+];
+function renderAnimals() {
+  document.getElementById("animals-grid").innerHTML = ANIMALS_DATA.map((a, i) => `
+    <div class="story-box">
+      ${svgBadge(a.name, i)}
+      <p class="en-text"><strong>${a.name}:</strong> ${a.fact}</p>
+      <p>${a.ar}</p>
+      <button class="audio-btn" onclick="speakEnglish('${a.name}. ${a.fact}',0.9)">🔊 استمع</button>
+    </div>`).join("");
+}
+
+function renderScienceQuiz25() {
+  const qs = [
+    { q: "1. Fill in: _____ can hear with my ear.", opts: ["I", "It", "No"], a: "I" },
+    { q: "2. Fill in: I can hear _____ my ear.", opts: ["with", "on", "at"], a: "with" },
+    { q: "3. Fill in: I can smell _____ my nose.", opts: ["with", "in", "by"], a: "with" },
+    { q: "4. Which body part do we hear with?", opts: ["ear", "nose", "hand"], a: "ear" },
+    { q: "5. Which body part do we smell with?", opts: ["nose", "ear", "eye"], a: "nose" },
+    { q: "6. What color is the sun?", opts: ["Yellow", "Blue", "Purple"], a: "Yellow" },
+    { q: "7. Which animal has a long trunk?", opts: ["Elephant", "Bat", "Dog"], a: "Elephant" },
+    { q: "8. Which animal flies at night?", opts: ["Bat", "Dog", "Elephant"], a: "Bat" },
+    { q: "9. Which animal climbs trees and loves bananas?", opts: ["Monkey", "Elephant", "Dog"], a: "Monkey" },
+    { q: "10. Which animal is a friendly pet that barks?", opts: ["Dog", "Bat", "Monkey"], a: "Dog" }
+  ];
+  while (qs.length < 25) {
+    const base = qs[qs.length % 10];
+    qs.push({ ...base, q: `${qs.length + 1}. ${base.q.replace(/^\d+\.\s*/, "")}` });
+  }
+  document.getElementById("science-quiz-container").innerHTML = qs.map((item, idx) => `
+    <div class="quiz-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="direction:ltr;">${item.q}</strong>
+        <button class="audio-btn" onclick="speakEnglish('${item.q.replace(/_____/g,"blank")}',0.9)">🔊</button>
+      </div>
+      <div class="options-row">${item.opts.map(o => `<button class="opt-btn" onclick="const f=document.getElementById('sq-${idx}');if('${o}'==='${item.a}'){f.className='feedback ok';f.textContent='Correct! ⭐';addStars(1, 'sq-${idx}', 'سؤال ساينس');}else{f.className='feedback hint';f.textContent='Answer: ${item.a}';}">${o}</button>`).join("")}</div>
+      <div id="sq-${idx}" class="feedback"></div>
+    </div>`).join("");
+}
+
+/* ---------------- 7. Daily Review (English Only) ---------------- */
+function renderDailyReview() {
+  const dailyWords = ["cat", "rat", "bat", "ant", "hat", "net", "car", "tree", "ear", "nose", "elephant", "monkey"];
+  const dailySents = [
+    "I can hop.",
+    "I can see a cat.",
+    "It is an ant.",
+    "He is a king.",
+    "I can hear with my ear.",
+    "I can smell with my nose."
+  ];
+  document.getElementById("daily-words-grid").innerHTML = dailyWords.map((w, i) => `
+    <div class="word-card" onclick="speakEnglish('${w}',0.9)">
+      ${svgBadge(w, i)}<div class="word-label">${w}</div>
+    </div>`).join("");
+  document.getElementById("daily-sentences-list").innerHTML = dailySents.map(s => `
+    <div class="match-item" onclick="speakEnglish('${s}',0.9)">
+      <strong>${s}</strong><button class="audio-btn">🔊 Listen</button>
+    </div>`).join("");
+}
+
+/* ---------------- 8. Games Hub (Word Puzzle + Picture Maze Hunt) ---------------- */
+const PUZZLE_WORDS = ["cat", "rat", "bat", "hat", "net", "ant", "car", "tree"];
+let pwIdx = 0, pwPool = [], pwBuilt = [];
+function initWordPuzzle(i = 0) {
+  pwIdx = i; pwBuilt = [];
+  pwPool = PUZZLE_WORDS[i].split("").sort(() => Math.random() - 0.5);
+  renderWordPuzzle();
+}
+function renderWordPuzzle() {
+  const target = PUZZLE_WORDS[pwIdx];
+  document.getElementById("word-puzzle-game").innerHTML = `
+    ${svgBadge("Puzzle " + (pwIdx+1), pwIdx)}
+    <div style="margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="audio-btn" onclick="speakEnglish('${target}',0.85)">🔊 اسمع الكلمة</button>
+      <button class="pill-btn" onclick="initWordPuzzle((pwIdx+1)%PUZZLE_WORDS.length)">كلمة تالية</button>
+    </div>
+    <div class="sentence-drop">${pwBuilt.map((ch,i)=>`<button class="word-tile" onclick="pwPool.push(pwBuilt[${i}]);pwBuilt.splice(${i},1);renderWordPuzzle();">${ch}</button>`).join("")}</div>
+    <div class="tiles-pool">${pwPool.map((ch,i)=>`<button class="word-tile" onclick="pwBuilt.push(pwPool[${i}]);pwPool.splice(${i},1);renderWordPuzzle();">${ch}</button>`).join("")}</div>
+    <button class="audio-btn" onclick="const f=document.getElementById('wp-fb');if(pwBuilt.join('')==='${target}'){f.className='feedback ok';f.textContent='ممتاز! كوّنت الكلمة ${target} ⭐';addStars(1, 'wp-'+pwIdx, 'بازل كلمة');}else{f.className='feedback hint';f.textContent='حاول ترتيب الحروف مجدداً';}">تحقق</button>
+    <div id="wp-fb" class="feedback"></div>`;
+}
+
+const HUNT_ITEMS = ["apple", "tiger", "car", "hat", "moon", "dog", "bat", "tree", "egg"];
+let huntTarget = "tiger";
+function resetPictureHunt() {
+  huntTarget = HUNT_ITEMS[Math.floor(Math.random() * HUNT_ITEMS.length)];
+  renderPictureHunt();
+}
+function renderPictureHunt() {
+  const shuffled = [...HUNT_ITEMS].sort(() => Math.random() - 0.5);
+  document.getElementById("picture-hunt-game").innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <div>ابحث عن كلمة: <strong style="color:var(--primary);font-size:1.15rem;direction:ltr;">${huntTarget}</strong></div>
+      <button class="audio-btn" onclick="speakEnglish('Find ${huntTarget}',0.9)">🔊 استمع للغز</button>
+    </div>
+    <div class="maze-scene">
+      ${shuffled.map((w, i) => `
+        <div class="maze-cell" onclick="checkHuntCell(this, '${w}')">
+          ${svgBadge(w, i)}
+          <div style="font-weight:800;font-size:0.85rem;margin-top:4px;direction:ltr;">${w}</div>
+        </div>`).join("")}
+    </div>
+    <div id="hunt-fb" class="feedback"></div>`;
+}
+function checkHuntCell(el, w) {
+  const fb = document.getElementById("hunt-fb");
+  if (w === huntTarget) {
+    el.classList.add("found");
+    fb.className = "feedback ok";
+    fb.textContent = `رائع! وجدت ${huntTarget} داخل الصورة ⭐`;
+    speakEnglish(`Great job! You found ${huntTarget}!`, 0.92);
+    addStars(1, "hunt-" + huntTarget, "بحث عن كلمة");
+    setTimeout(resetPictureHunt, 1400);
+  } else {
+    fb.className = "feedback hint";
+    fb.textContent = `هذه ${w} — ابحث عن ${huntTarget}`;
+  }
+}
+
+/* ---------------- 9. Parents Feedback ---------------- */
+let parentNotes = JSON.parse(localStorage.getItem("yassra_parent_notes") || "[]");
+function submitParentFeedback() {
+  const name = document.getElementById("parent-name-input").value.trim() || "ولي أمر";
+  const msg = document.getElementById("parent-msg-input").value.trim();
+  const st = document.getElementById("parent-fb-status");
+  if (!msg) return;
+  parentNotes.unshift({ name, msg, date: new Date().toLocaleDateString("ar-EG") });
+  localStorage.setItem("yassra_parent_notes", JSON.stringify(parentNotes));
+  document.getElementById("parent-msg-input").value = "";
+  st.className = "feedback ok";
+  st.textContent = "شكراً لك! تم حفظ اقتراحك بنجاح.";
+  renderParentsFeedback();
+}
+function renderParentsFeedback() {
+  const list = document.getElementById("parents-feedback-list");
+  if (!parentNotes.length) {
+    list.innerHTML = `<p style="color:var(--muted);">لا توجد ملاحظات مرسلة بعد.</p>`;
+    return;
+  }
+  list.innerHTML = parentNotes.map(n => `
+    <div class="story-box" style="margin-bottom:8px;">
+      <strong>${n.name}</strong> <span style="font-size:0.8rem;color:var(--muted);">(${n.date})</span>
+      <p style="margin:4px 0 0;">${n.msg}</p>
+    </div>`).join("");
+}
+
+/* ---------------- 10. Navigation & Cloud Sync (Supabase Fixed) ---------------- */
+const DEFAULT_SUPABASE_URL = "https://ylpzrvmitghvkdwlxldb.supabase.co/rest/v1/students";
+const DEFAULT_SUPABASE_KEY = "ضع_مفتاح_الـ_anon_هنا"; // الصقي مفتاح eyJ... هنا ليعمل تلقائياً لكل الطلاب
+
+function normalizeEndpointUrl(rawUrl, provider) {
+  let clean = String(rawUrl || "").replace(/[\[\]]/g, "").trim();
+  if (!clean) clean = DEFAULT_SUPABASE_URL;
+  clean = clean.replace(/\/+$/, "");
+  if (provider === "supabase") {
+    if (!clean.includes("/rest/v1/")) {
+      clean = clean.endsWith("/rest/v1") ? `${clean}/students` : `${clean}/rest/v1/students`;
+    }
+  }
+  return clean;
+}
+
+function getEffectiveApiKey(rawKey) {
+  const k = String(rawKey || "").trim();
+  if (k && k !== "ضع_مفتاح_الـ_anon_هنا") return k;
+  if (DEFAULT_SUPABASE_KEY && DEFAULT_SUPABASE_KEY !== "ضع_مفتاح_الـ_anon_هنا") return DEFAULT_SUPABASE_KEY;
+  return "";
+}
+
+function switchSubject(sub) {
+  ["english","math","science","daily","games","owner","parents"].forEach(s => {
+    document.getElementById(`subject-${s}`).classList.toggle("active", s === sub);
+    document.getElementById(`nav-${s}`).classList.toggle("active", s === sub);
+  });
+}
+function switchEnglishTab(tab) {
+  document.querySelectorAll("#subject-english .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.etab === tab));
+  ["letters","first-letter","matching","words","sentences"].forEach(t => document.getElementById(`etab-${t}`).classList.toggle("active", t === tab));
+}
+function switchMathTab(tab) {
+  document.querySelectorAll("#subject-math .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.mtab === tab));
+  ["numbers","complete-match","bank40","test20"].forEach(t => document.getElementById(`mtab-${t}`).classList.toggle("active", t === tab));
+}
+function switchScienceTab(tab) {
+  document.querySelectorAll("#subject-science .sub-tab").forEach(b => b.classList.toggle("active", b.dataset.stab === tab));
+  ["senses","colors","animals","sci-quiz"].forEach(t => document.getElementById(`stab-${t}`).classList.toggle("active", t === tab));
+}
+
+const STORAGE_KEY_CLOUD = "yassra_cloud_cfg_v5";
+const hasEmbeddedKey = DEFAULT_SUPABASE_KEY && DEFAULT_SUPABASE_KEY !== "ضع_مفتاح_الـ_anon_هنا";
+let cloudCfg = JSON.parse(localStorage.getItem(STORAGE_KEY_CLOUD) || JSON.stringify({
+  provider: hasEmbeddedKey ? "supabase" : "none",
+  url: DEFAULT_SUPABASE_URL,
+  apiKey: hasEmbeddedKey ? DEFAULT_SUPABASE_KEY : ""
+}));
+
+function initCloudInputs() {
+  const pSel = document.getElementById("cloud-provider-sel");
+  const uInp = document.getElementById("cloud-url-input");
+  const kInp = document.getElementById("cloud-key-input");
+  const fixedUrl = normalizeEndpointUrl(cloudCfg.url || DEFAULT_SUPABASE_URL, cloudCfg.provider || "supabase");
+  if (pSel) pSel.value = cloudCfg.provider || "none";
+  if (uInp) uInp.value = fixedUrl;
+  if (kInp) kInp.value = getEffectiveApiKey(cloudCfg.apiKey);
+}
+
+function saveCloudConfigAndSync() {
+  const provider = document.getElementById("cloud-provider-sel").value;
+  const fixedUrl = normalizeEndpointUrl(document.getElementById("cloud-url-input").value, provider);
+  const key = getEffectiveApiKey(document.getElementById("cloud-key-input").value);
+
+  document.getElementById("cloud-url-input").value = fixedUrl;
+  cloudCfg = { provider, url: fixedUrl, apiKey: key };
+  localStorage.setItem(STORAGE_KEY_CLOUD, JSON.stringify(cloudCfg));
+
+  const st = document.getElementById("cloud-sync-status");
+  if (cloudCfg.provider === "none") {
+    st.className = "feedback hint";
+    st.textContent = "تم حفظ الإعداد على الوضع المحلي.";
+    return;
+  }
+  if (!cloudCfg.apiKey && cloudCfg.provider === "supabase") {
+    st.className = "feedback hint";
+    st.textContent = "يرجى لصق مفتاح anon (الذي يبدأ بـ eyJ...) في خانة API Key أولاً.";
+    return;
+  }
+  syncRosterToCloud();
+}
+
+async function syncRosterToCloud() {
+  const st = document.getElementById("cloud-sync-status");
+  const provider = cloudCfg.provider || "none";
+  const targetUrl = normalizeEndpointUrl(cloudCfg.url || DEFAULT_SUPABASE_URL, provider);
+  const apiKey = getEffectiveApiKey(cloudCfg.apiKey);
+
+  if (provider === "none" || !targetUrl) return;
+  if (provider === "supabase" && !apiKey) return;
+
+  try {
+    const headers = { "Content-Type": "application/json" };
+    if (provider === "supabase") {
+      headers["apikey"] = apiKey;
+      headers["Authorization"] = `Bearer ${apiKey}`;
+      headers["Prefer"] = "resolution=merge-duplicates";
+    }
+    const payload = roster.map(r => {
+      const n = normalizeStudentRecord(r);
+      return {
+        name: n.name,
+        total_score: n.totalScore,
+        stars: n.stars,
+        daily_score: n.daily.score,
+        weekly_score: n.weekly.score,
+        last_login: n.lastLogin
+      };
+    });
+    const res = await fetch(targetUrl, {
+      method: provider === "supabase" ? "POST" : "PUT",
+      headers,
+      body: JSON.stringify(provider === "supabase" ? payload : { students: payload })
+    });
+    if (st) {
+      st.className = res.ok ? "feedback ok" : "feedback hint";
+      st.textContent = res.ok ? "تمت مزامنة سجل الطلاب مع السحابة بنجاح ✅" : `تعذرت المزامنة (رمز ${res.status})`;
+    }
+  } catch (err) {
+    if (st) {
+      st.className = "feedback hint";
+      st.textContent = "تعذر الاتصال بالسحابة حالياً — البيانات محفوظة محلياً بأمان.";
+    }
+  }
+}
+
+async function pullRosterFromCloud() {
+  const st = document.getElementById("cloud-sync-status");
+  const provider = cloudCfg.provider === "none" ? "supabase" : (cloudCfg.provider || "supabase");
+  const targetUrl = normalizeEndpointUrl(cloudCfg.url || DEFAULT_SUPABASE_URL, provider);
+  const apiKey = getEffectiveApiKey(cloudCfg.apiKey);
+
+  if (provider === "supabase" && !apiKey) {
+    if (st) {
+      st.className = "feedback hint";
+      st.textContent = "أدخلي مفتاح anon (eyJ...) أولاً لسحب البيانات من Supabase.";
+    }
+    return;
+  }
+
+  try {
+    const headers = {};
+    if (provider === "supabase" && apiKey) {
+      headers["apikey"] = apiKey;
+      headers["Authorization"] = `Bearer ${apiKey}`;
+    }
+    const res = await fetch(`${targetUrl}?select=*`, { headers });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    const rows = Array.isArray(data) ? data : (data.students || []);
+    rows.forEach(item => {
+      const normalized = normalizeStudentRecord({
+        name: item.name,
+        total_score: item.total_score ?? item.totalScore ?? 0,
+        stars: item.stars ?? 0,
+        daily_score: item.daily_score ?? 0,
+        weekly_score: item.weekly_score ?? 0,
+        lastLogin: item.last_login ?? item.lastLogin ?? "سحابة"
+      });
+      const existingIdx = roster.findIndex(r => r.name === normalized.name);
+      if (existingIdx >= 0) roster[existingIdx] = normalized;
+      else roster.push(normalized);
+    });
+    saveRoster(false);
+    updateStudentHeader();
+    if (st) {
+      st.className = "feedback ok";
+      st.textContent = `تم سحب وتحديث بيانات ${rows.length} طالباً من السحابة ✅`;
+    }
+  } catch (err) {
+    if (st) {
+      st.className = "feedback hint";
+      st.textContent = "لم يتم السحب من السحابة بعد — تأكدي من مفتاح anon ومن جدول students.";
+    }
+  }
+}
+
+(function attachDynamicManifest() {
+  try {
+    const manifest = {
+      name: "الكتاب التفاعلي الشامل — English, Math & Science",
+      short_name: "Storybook Hub",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#f6f8fc",
+      theme_color: "#2563eb"
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    const link = document.createElement("link");
+    link.rel = "manifest";
+    link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  } catch (e) {}
+})();
+
+/* ---------------- Init ---------------- */
+initCloudInputs();
+updateStudentHeader();
+renderOwnerTable();
+renderLetterStrip();
+renderLetterDetail();
+renderFirstLetter();
+resetMatching();
+renderWordBank("all");
+initSentencePuzzle(0);
+renderNumbers1To10();
+renderMathComplete();
+renderMathCount();
+renderMathMatch();
+renderQuizBlock(buildMathQ(40), "math-bank40-container", "b40");
+renderQuizBlock(buildMathQ(20), "math-test20-container", "t20");
+renderColors();
+renderAnimals();
+renderScienceQuiz25();
+renderDailyReview();
+initWordPuzzle(0);
+resetPictureHunt();
+renderParentsFeedback();
+</script>
+</body>
+</html>
